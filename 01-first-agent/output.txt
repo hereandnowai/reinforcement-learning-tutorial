@@ -1,0 +1,94 @@
+Machine: macOS 26.7.3, Apple M4 Max, CPU only (no GPU used or needed)
+Python 3.14.6, gymnasium 1.4.0, numpy 2.5.5
+Run on 4 Dec 2026, from a fresh virtual environment built from requirements.txt.
+
+$ python random_cart.py
+The random agent kept the pole up for 30 steps.
+(took 0.147 seconds)
+
+$ python random_average.py
+Episodes played: 1000
+Average length:  21.9 steps
+Longest episode: 100 steps
+Shortest episode: 8 steps
+(took 0.303 seconds)
+
+$ python rule_cart.py
+Episodes played: 100
+Average length:  500.0 steps
+Reached 500 steps: 100 of 100
+(took 0.418 seconds)
+
+Total run time of the three programs: about 0.9 seconds (0.147 + 0.303 + 0.418). Same numbers on every run (fixed seed 42); only the "took" times vary a little.
+
+$ python rule_tests.py
+weight 0: average 42.1 steps, 0 of 100 reached 500
+weight 0.2: average 500.0 steps, 100 of 100 reached 500
+weight 0.3: average 500.0 steps, 100 of 100 reached 500
+weight 0.4: average 500.0 steps, 100 of 100 reached 500
+weight 0.5: average 500.0 steps, 100 of 100 reached 500
+weight 1.0: average 486.4 steps, 91 of 100 reached 500
+weight 5: average 245.3 steps, 0 of 100 reached 500
+(took 6.183 seconds; run twice from a fresh virtual environment, identical output both times)
+
+---- v2 (5 Dec 2026): uv setup, tested from a fresh folder (pyproject.toml + uv.lock, uv 0.11.12) ----
+$ uv run learn_cart.py
+Start: knobs -0.83 -0.53, score 8.9
+Round  1: knobs -0.70 -0.70, score 9.1  (kept)
+Round  2: tried score 9.1, not better, so we keep the old knobs
+Round  3: tried score 8.8, not better, so we keep the old knobs
+Round  4: knobs -0.96 +0.30, score 26.7  (kept)
+Round  5: tried score 26.6, not better, so we keep the old knobs
+Round  6: tried score 15.1, not better, so we keep the old knobs
+Round  7: tried score 20.4, not better, so we keep the old knobs
+Round  8: tried score 26.6, not better, so we keep the old knobs
+Round  9: knobs -0.68 +0.24, score 29.6  (kept)
+Round 10: knobs -0.67 +0.70, score 75.7  (kept)
+Round 11: knobs -0.50 +0.55, score 78.6  (kept)
+Round 12: knobs -0.56 +0.71, score 88.6  (kept)
+Round 13: knobs +0.02 +0.63, score 188.2  (kept)
+Round 14: tried score 178.8, not better, so we keep the old knobs
+Round 15: tried score 125.7, not better, so we keep the old knobs
+Round 16: knobs +0.29 +0.81, score 288.9  (kept)
+Round 17: tried score 267.4, not better, so we keep the old knobs
+Round 18: tried score 125.1, not better, so we keep the old knobs
+Round 19: tried score 188.2, not better, so we keep the old knobs
+Round 20: knobs +0.37 +1.02, score 289.3  (kept)
+Round 21: knobs +0.24 +0.70, score 299.8  (kept)
+Round 22: tried score 288.9, not better, so we keep the old knobs
+Round 23: knobs +0.66 +0.92, score 445.6  (kept)
+Round 24: tried score 435.0, not better, so we keep the old knobs
+Round 25: knobs +0.60 +0.64, score 482.1  (kept)
+Round 26: tried score 481.9, not better, so we keep the old knobs
+Round 27: knobs +0.53 +0.41, score 483.3  (kept)
+Round 28: tried score 9.9, not better, so we keep the old knobs
+Round 29: tried score 483.3, not better, so we keep the old knobs
+Round 30: tried score 195.9, not better, so we keep the old knobs
+Round 31: tried score 310.6, not better, so we keep the old knobs
+Round 32: tried score 109.8, not better, so we keep the old knobs
+Round 33: knobs +0.74 +0.75, score 483.4  (kept)
+Round 34: tried score 220.7, not better, so we keep the old knobs
+Round 35: tried score 483.4, not better, so we keep the old knobs
+Round 36: knobs +1.22 +0.40, score 500.0  (kept)
+Learned! It balances the pole for 500 steps after 36 rounds.
+
+$ uv run random_cart.py
+The random agent kept the pole up for 30 steps.
+
+---- 'try it yourself' test: learn_cart.py with default_rng(7) instead of default_rng(3) ----
+Start: knobs +0.25 +0.79, score 267.4
+Round  1: knobs +0.17 +0.53, score 293.7  (kept)
+Round  5: knobs +0.31 +0.63, score 382.5  (kept)
+Round  6: knobs +0.35 +0.36, score 481.7  (kept)
+Round 12: knobs +0.39 +0.30, score 483.3  (kept)
+Round 16: knobs +0.10 +0.06, score 500.0  (kept)
+Learned! It balances the pole for 500 steps after 16 rounds.
+(lines 'not better' omitted here; full run prints every round)
+
+---- timing of the learning program (5 Dec 2026, Apple M4 Max, CPU only): `uv run learn_cart.py`, 3 runs after the first setup ----
+real 0.95 s, 0.89 s, 1.00 s  (about a second; a normal laptop may take a little longer; the first run also downloads the libraries)
+
+---- watch_cart.py (5 Dec 2026): pyproject now uses gymnasium[classic-control]==1.4.0 (adds pygame 2.5.8 for the window) ----
+$ uv run learn_cart.py   (also writes knobs.json: [1.2208810290936638, 0.3962074028670781])
+$ uv run watch_cart.py   -> window opens; tested headless with render_mode="rgb_array": "The pole stayed up for 500 steps."
+$ uv run watch_cart.py random -> falls after 20 steps (action seed 42 in the recording made for the video)
