@@ -1,0 +1,120 @@
+Machine: macOS 26.7.3, Apple M4 Max, CPU only (no GPU used or needed)
+uv 0.11.12, Python 3.13.13 (chosen by uv), NumPy 2.5.5
+Run on 13 Dec 2026 from this folder. The seed is fixed (172), so every run prints exactly the same thing.
+
+$ uv run one_run.py
+--- epsilon 0.0 ---  guesses for stalls 1 to 5
+lunch  1: stall 1 (greedy ), reward  5.8 |  5.8   0.0   0.0   0.0   0.0
+lunch  2: stall 1 (greedy ), reward  4.9 |  5.3   0.0   0.0   0.0   0.0
+lunch  3: stall 1 (greedy ), reward  5.0 |  5.2   0.0   0.0   0.0   0.0
+lunch  4: stall 1 (greedy ), reward  7.5 |  5.8   0.0   0.0   0.0   0.0
+lunch  5: stall 1 (greedy ), reward  4.2 |  5.5   0.0   0.0   0.0   0.0
+lunch  6: stall 1 (greedy ), reward  6.9 |  5.7   0.0   0.0   0.0   0.0
+lunch  7: stall 1 (greedy ), reward  3.0 |  5.3   0.0   0.0   0.0   0.0
+lunch  8: stall 1 (greedy ), reward  5.5 |  5.4   0.0   0.0   0.0   0.0
+lunch  9: stall 1 (greedy ), reward  4.7 |  5.3   0.0   0.0   0.0   0.0
+lunch 10: stall 1 (greedy ), reward  5.4 |  5.3   0.0   0.0   0.0   0.0
+lunch 11: stall 1 (greedy ), reward  6.2 |  5.4   0.0   0.0   0.0   0.0
+lunch 12: stall 1 (greedy ), reward  4.8 |  5.3   0.0   0.0   0.0   0.0
+lunch 13: stall 1 (greedy ), reward  5.9 |  5.4   0.0   0.0   0.0   0.0
+lunch 14: stall 1 (greedy ), reward  3.9 |  5.3   0.0   0.0   0.0   0.0
+lunch 15: stall 1 (greedy ), reward  6.7 |  5.4   0.0   0.0   0.0   0.0
+after 15 lunches: visits per stall [15, 0, 0, 0, 0]
+
+--- epsilon 0.1 ---  guesses for stalls 1 to 5
+lunch  1: stall 1 (greedy ), reward  5.8 |  5.8   0.0   0.0   0.0   0.0
+lunch  2: stall 1 (greedy ), reward  4.9 |  5.3   0.0   0.0   0.0   0.0
+lunch  3: stall 5 (explore), reward  4.0 |  5.3   0.0   0.0   0.0   4.0
+lunch  4: stall 1 (greedy ), reward  7.5 |  6.0   0.0   0.0   0.0   4.0
+lunch  5: stall 1 (greedy ), reward  4.2 |  5.6   0.0   0.0   0.0   4.0
+lunch  6: stall 1 (greedy ), reward  6.9 |  5.9   0.0   0.0   0.0   4.0
+lunch  7: stall 1 (greedy ), reward  3.0 |  5.4   0.0   0.0   0.0   4.0
+lunch  8: stall 4 (explore), reward  8.5 |  5.4   0.0   0.0   8.5   4.0
+lunch  9: stall 4 (greedy ), reward  7.7 |  5.4   0.0   0.0   8.1   4.0
+lunch 10: stall 4 (greedy ), reward  8.4 |  5.4   0.0   0.0   8.2   4.0
+lunch 11: stall 4 (greedy ), reward  9.2 |  5.4   0.0   0.0   8.5   4.0
+lunch 12: stall 4 (greedy ), reward  7.8 |  5.4   0.0   0.0   8.4   4.0
+lunch 13: stall 4 (greedy ), reward  8.9 |  5.4   0.0   0.0   8.4   4.0
+lunch 14: stall 4 (greedy ), reward  6.9 |  5.4   0.0   0.0   8.2   4.0
+lunch 15: stall 4 (greedy ), reward  9.7 |  5.4   0.0   0.0   8.4   4.0
+after 15 lunches: visits per stall [6, 0, 0, 8, 1]
+
+$ uv run bandit_epsilon.py
+Hidden quality of stalls 1 to 5: [5.0, 3.0, 6.0, 8.0, 4.0]
+2000 diners, 1000 lunches each, seed 172
+
+epsilon 0.0 : all 5.20, last 100 5.20, best stall 20.1%
+epsilon 0.01: all 7.04, last 100 7.73, best stall 65.2%
+epsilon 0.1 : all 7.63, last 100 7.72, best stall 88.5%
+
+After this many lunches: average score (% at the best stall)
+lunch   epsilon 0.0       epsilon 0.01      epsilon 0.1     
+    1    5.21 (20.1%)       5.21 (20.2%)       5.21 (20.1%)    
+   10    5.21 (20.1%)       5.31 (21.6%)       5.86 (32.9%)    
+   50    5.22 (20.1%)       5.68 (28.8%)       7.15 (67.2%)    
+  100    5.21 (20.1%)       5.98 (34.9%)       7.51 (81.7%)    
+  500    5.20 (20.1%)       7.27 (70.6%)       7.72 (92.0%)    
+ 1000    5.24 (20.1%)       7.78 (88.4%)       7.75 (91.4%)    
+
+Saved the curves in curves.json
+
+(bandit_epsilon.py takes about 1 second; one_run.py about 0.2 seconds.)
+(Every epsilon starts from the same seed, so at lunch 1 the three columns are almost the same: the only
+ difference is the few diners whose die already said "explore".)
+
+---- 'try it yourself' test 1: bandit_epsilon.py with line 9 changed to
+---- EPSILONS = [0.0, 0.01, 0.1, 0.3]
+$ uv run bandit_epsilon.py
+Hidden quality of stalls 1 to 5: [5.0, 3.0, 6.0, 8.0, 4.0]
+2000 diners, 1000 lunches each, seed 172
+
+epsilon 0.0 : all 5.20, last 100 5.20, best stall 20.1%
+epsilon 0.01: all 7.04, last 100 7.73, best stall 65.2%
+epsilon 0.1 : all 7.63, last 100 7.72, best stall 88.5%
+epsilon 0.3 : all 7.14, last 100 7.16, best stall 75.1%
+
+After this many lunches: average score (% at the best stall)
+lunch   epsilon 0.0       epsilon 0.01      epsilon 0.1       epsilon 0.3     
+    1    5.21 (20.1%)       5.21 (20.2%)       5.21 (20.1%)       5.24 (20.8%)    
+   10    5.21 (20.1%)       5.31 (21.6%)       5.86 (32.9%)       6.33 (44.2%)    
+   50    5.22 (20.1%)       5.68 (28.8%)       7.15 (67.2%)       7.15 (74.1%)    
+  100    5.21 (20.1%)       5.98 (34.9%)       7.51 (81.7%)       7.18 (75.9%)    
+  500    5.20 (20.1%)       7.27 (70.6%)       7.72 (92.0%)       7.21 (77.5%)    
+ 1000    5.24 (20.1%)       7.78 (88.4%)       7.75 (91.4%)       7.18 (74.8%)    
+
+Saved the curves in curves.json
+
+---- 'try it yourself' test 2: bandit_epsilon.py with line 6 changed so stall 3 is almost as good as stall 4:
+---- QUALITY = np.array([5.0, 3.0, 7.5, 8.0, 4.0])
+$ uv run bandit_epsilon.py
+Hidden quality of stalls 1 to 5: [5.0, 3.0, 7.5, 8.0, 4.0]
+2000 diners, 1000 lunches each, seed 172
+
+epsilon 0.0 : all 5.50, last 100 5.50, best stall 20.1%
+epsilon 0.01: all 7.31, last 100 7.83, best stall 57.8%
+epsilon 0.1 : all 7.67, last 100 7.75, best stall 85.1%
+
+After this many lunches: average score (% at the best stall)
+lunch   epsilon 0.0       epsilon 0.01      epsilon 0.1     
+    1    5.50 (20.1%)       5.50 (20.2%)       5.50 (20.1%)    
+   10    5.50 (20.1%)       5.61 (21.5%)       6.21 (30.9%)    
+   50    5.51 (20.1%)       6.02 (27.8%)       7.43 (59.1%)    
+  100    5.50 (20.1%)       6.36 (33.1%)       7.62 (70.8%)    
+  500    5.49 (20.1%)       7.55 (61.6%)       7.75 (90.0%)    
+ 1000    5.53 (20.1%)       7.87 (77.3%)       7.78 (91.2%)    
+
+Saved the curves in curves.json
+
+---- About the seed in one_run.py (honest note) ----
+We tried seeds 0 to 999 for one_run.py. The greedy diner locked onto a stall that is NOT the best in 802 of them
+(about 4 runs in 5, as expected: its first lunch is a random stall, and it never leaves). In 203 of those 802, the
+0.1 diner also found the best stall within the first 15 lunches (about 1 in 4). We picked seed 172 because it shows
+both lessons in 15 lunches: greedy stays on stall 1 (quality 5) all 15 times; the 0.1 diner wastes one exploring
+lunch on stall 5 (lunch 3, reward 4.0), then explores stall 4 at lunch 8 (reward 8.5) and eats there from then on.
+bandit_epsilon.py uses the same seed number, but its result does not depend on that choice: it averages 2000 diners.
+
+---- Extra check: bandit_epsilon.py with line 8 changed to DINERS, LUNCHES = 2000, 3000 (3000 lunches each) ----
+epsilon 0.0 : all 5.20, last 100 5.21, best stall 20.1%
+epsilon 0.01: all 7.62, last 100 7.97, best stall 85.9%
+epsilon 0.1 : all 7.69, last 100 7.72, best stall 90.8%
+(With more lunches, epsilon 0.01 pulls ahead at the end, because it wastes fewer lunches exploring. About 3 seconds.)
