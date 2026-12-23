@@ -1,0 +1,175 @@
+Machine: macOS 26.7.3, Apple M4 Max, CPU only (no GPU used or needed)
+uv 0.11.12, Python 3.13.13 (chosen by uv), NumPy 2.5.5
+Run on 7 Dec 2026 from this folder. The seed is fixed (172), so every run prints exactly the same thing.
+
+$ uv run one_run.py
+Beliefs before lunch 1 (center +- width): 5.0+-5.0  5.0+-5.0  5.0+-5.0  5.0+-5.0  5.0+-5.0
+lunch  1: draws   2.5   1.3  10.4   1.4  13.3 -> stall 5, reward  3.0
+          beliefs  5.0+-5.0  5.0+-5.0  5.0+-5.0  5.0+-5.0  3.0+-1.0
+== after   1 lunches: visits [0, 0, 0, 0, 1], beliefs 5.00+-5.00  5.00+-5.00  5.00+-5.00  5.00+-5.00  3.04+-0.98
+lunch  2: draws   7.4   8.8   8.4   3.7   2.8 -> stall 2, reward  2.8
+          beliefs  5.0+-5.0  2.8+-1.0  5.0+-5.0  5.0+-5.0  3.0+-1.0
+lunch  3: draws  12.1   3.7   4.3   0.1   1.6 -> stall 1, reward  4.3
+          beliefs  4.3+-1.0  2.8+-1.0  5.0+-5.0  5.0+-5.0  3.0+-1.0
+lunch  4: draws   4.3   1.2   6.9   8.6   3.1 -> stall 4, reward  8.9
+          beliefs  4.3+-1.0  2.8+-1.0  5.0+-5.0  8.8+-1.0  3.0+-1.0
+lunch  5: draws   4.1   2.8   3.2  10.2   2.0 -> stall 4, reward 10.5
+          beliefs  4.3+-1.0  2.8+-1.0  5.0+-5.0  9.6+-0.7  3.0+-1.0
+== after   5 lunches: visits [1, 1, 0, 2, 1], beliefs 4.28+-0.98  2.84+-0.98  5.00+-5.00  9.63+-0.70  3.04+-0.98
+lunch  6: draws   4.3   3.0   1.8   9.3   3.9 -> stall 4, reward 10.0
+          beliefs  4.3+-1.0  2.8+-1.0  5.0+-5.0  9.7+-0.6  3.0+-1.0
+lunch  7: draws   2.7   2.1   9.6  10.1   3.2 -> stall 4, reward  7.1
+          beliefs  4.3+-1.0  2.8+-1.0  5.0+-5.0  9.1+-0.5  3.0+-1.0
+lunch  8: draws   4.5   2.6  14.7   9.3   2.7 -> stall 3, reward  6.3
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  9.1+-0.5  3.0+-1.0
+lunch  9: draws   4.4   3.5   6.4   8.6   1.0 -> stall 4, reward  9.2
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  9.1+-0.4  3.0+-1.0
+lunch 10: draws   4.2   2.3   5.7   8.4   3.2 -> stall 4, reward  8.5
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  9.0+-0.4  3.0+-1.0
+lunch 11: draws   4.9   1.3   6.2   9.1   3.4 -> stall 4, reward  8.3
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.9+-0.4  3.0+-1.0
+lunch 12: draws   3.0   2.6   4.4   9.1   2.4 -> stall 4, reward  7.3
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.7+-0.4  3.0+-1.0
+lunch 13: draws   4.1   4.1   6.7   8.9   3.1 -> stall 4, reward  9.0
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.8+-0.3  3.0+-1.0
+lunch 14: draws   4.0   5.0   6.7   9.0   4.3 -> stall 4, reward  8.0
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.7+-0.3  3.0+-1.0
+lunch 15: draws   3.4   2.6   5.3   8.6   3.0 -> stall 4, reward  7.8
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.6+-0.3  3.0+-1.0
+lunch 16: draws   3.1   1.9   6.4   8.6   1.7 -> stall 4, reward  8.0
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.5+-0.3  3.0+-1.0
+lunch 17: draws   3.8   3.7   5.2   9.2   4.7 -> stall 4, reward  8.4
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.5+-0.3  3.0+-1.0
+lunch 18: draws   4.4   1.8   5.3   8.8   2.4 -> stall 4, reward  6.2
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.4+-0.3  3.0+-1.0
+lunch 19: draws   5.0   3.0   7.0   8.7   4.8 -> stall 4, reward  5.8
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.2+-0.3  3.0+-1.0
+lunch 20: draws   2.9   2.2   6.2   7.7   2.2 -> stall 4, reward  8.0
+          beliefs  4.3+-1.0  2.8+-1.0  6.3+-1.0  8.2+-0.2  3.0+-1.0
+== after  20 lunches: visits [1, 1, 1, 16, 1], beliefs 4.28+-0.98  2.84+-0.98  6.30+-0.98  8.19+-0.25  3.04+-0.98
+== after 100 lunches: visits [1, 1, 3, 94, 1], beliefs 4.28+-0.98  2.84+-0.98  5.81+-0.57  8.11+-0.10  3.04+-0.98
+Last lunch away from stall 4: lunch 59
+
+$ uv run ucb_one_run.py
+score = guess + bonus, for stalls 1 to 5 (lunches 1 to 5: each stall is tried once first)
+after lunch 5, guesses: 7.5 2.0 6.9 7.8 3.3
+lunch   6:  7.5+2.7=10.2  2.0+2.7= 4.6  6.9+2.7= 9.6  7.8+2.7=10.4  3.3+2.7= 5.9 -> stall 4, reward 10.0
+lunch   7:  7.5+2.8=10.3  2.0+2.8= 4.8  6.9+2.8= 9.7  8.9+2.0=10.8  3.3+2.8= 6.0 -> stall 4, reward  7.1
+lunch   8:  7.5+2.9=10.4  2.0+2.9= 4.8  6.9+2.9= 9.8  8.3+1.7=10.0  3.3+2.9= 6.1 -> stall 1, reward  5.3
+lunch   9:  6.4+2.1= 8.5  2.0+3.0= 4.9  6.9+3.0= 9.9  8.3+1.7=10.0  3.3+3.0= 6.2 -> stall 4, reward  9.2
+lunch  10:  6.4+2.1= 8.6  2.0+3.0= 5.0  6.9+3.0=10.0  8.5+1.5=10.0  3.3+3.0= 6.3 -> stall 4, reward  8.5
+lunch  11:  6.4+2.2= 8.6  2.0+3.1= 5.1  6.9+3.1=10.0  8.5+1.4= 9.9  3.3+3.1= 6.4 -> stall 3, reward  6.3
+lunch  12:  6.4+2.2= 8.7  2.0+3.2= 5.1  6.6+2.2= 8.9  8.5+1.4= 9.9  3.3+3.2= 6.4 -> stall 4, reward  7.3
+lunch  50:  5.8+2.3= 8.1  2.0+4.0= 5.9  5.8+2.3= 8.0  8.0+0.6= 8.6  3.3+4.0= 7.2 -> stall 4, reward  7.4
+lunch 100:  5.8+2.5= 8.3  2.0+4.3= 6.3  5.8+2.5= 8.2  8.0+0.4= 8.5  3.3+4.3= 7.5 -> stall 4, reward  7.8
+after 100 lunches: visits per stall [3, 1, 3, 92, 1]
+
+$ uv run bandit_ucb_thompson.py
+Hidden quality of stalls 1 to 5: [5.0, 3.0, 6.0, 8.0, 4.0] -> the best is stall 4
+2000 diners, 1000 visits each, seed 172
+
+epsilon 0.1: total regret 372.6, average reward 7.63, best stall on 88.5% of visits
+optimistic : total regret  96.1, average reward 7.90, best stall on 97.0% of visits
+UCB        : total regret  39.6, average reward 7.96, best stall on 98.6% of visits
+Thompson   : total regret  22.7, average reward 7.98, best stall on 99.2% of visits
+
+Total regret (lunch lost compared with always eating at stall 4) after this many visits:
+visit   epsilon 0.1   optimistic          UCB     Thompson
+   10          24.9         20.5         15.5         16.2
+   50          79.1         67.8         21.7         18.9
+  100         111.3         81.0         25.5         19.6
+  500         232.3         92.9         35.2         21.6
+ 1000         372.6         96.1         39.6         22.7
+
+Visits to stall 2 (quality 3, the worst) per diner, out of 1000 lunches:
+epsilon 0.1: 22.4
+optimistic :  5.1
+UCB        :  1.5
+Thompson   :  1.1
+
+Saved the curves in curves.json
+
+(bandit_ucb_thompson.py takes about 2.5 seconds; one_run.py and ucb_one_run.py about 0.3 seconds each.)
+(The epsilon 0.1 line matches episode 3 exactly: average reward 7.63, best stall on 88.5% of visits,
+ because it uses the same seed and draws its random numbers in the same order.)
+
+---- 'try it yourself' test 1: bandit_ucb_thompson.py with line 13 changed to
+---- C = 5.0
+$ uv run bandit_ucb_thompson.py
+Hidden quality of stalls 1 to 5: [5.0, 3.0, 6.0, 8.0, 4.0] -> the best is stall 4
+2000 diners, 1000 visits each, seed 172
+
+epsilon 0.1: total regret 372.6, average reward 7.63, best stall on 88.5% of visits
+optimistic : total regret  96.1, average reward 7.90, best stall on 97.0% of visits
+UCB        : total regret 175.6, average reward 7.82, best stall on 93.9% of visits
+Thompson   : total regret  22.7, average reward 7.98, best stall on 99.2% of visits
+
+Total regret (lunch lost compared with always eating at stall 4) after this many visits:
+visit   epsilon 0.1   optimistic          UCB     Thompson
+   10          24.9         20.5         19.8         16.2
+   50          79.1         67.8         56.8         18.9
+  100         111.3         81.0         80.2         19.6
+  500         232.3         92.9        145.4         21.6
+ 1000         372.6         96.1        175.6         22.7
+
+Visits to stall 2 (quality 3, the worst) per diner, out of 1000 lunches:
+epsilon 0.1: 22.4
+optimistic :  5.1
+UCB        :  6.4
+Thompson   :  1.1
+
+Saved the curves in curves.json
+
+---- 'try it yourself' test 2: bandit_ucb_thompson.py with line 13 changed to
+---- C = 0.5
+$ uv run bandit_ucb_thompson.py
+Hidden quality of stalls 1 to 5: [5.0, 3.0, 6.0, 8.0, 4.0] -> the best is stall 4
+2000 diners, 1000 visits each, seed 172
+
+epsilon 0.1: total regret 372.6, average reward 7.63, best stall on 88.5% of visits
+optimistic : total regret  96.1, average reward 7.90, best stall on 97.0% of visits
+UCB        : total regret  17.5, average reward 7.98, best stall on 99.4% of visits
+Thompson   : total regret  22.7, average reward 7.98, best stall on 99.2% of visits
+
+Total regret (lunch lost compared with always eating at stall 4) after this many visits:
+visit   epsilon 0.1   optimistic          UCB     Thompson
+   10          24.9         20.5         14.6         16.2
+   50          79.1         67.8         15.1         18.9
+  100         111.3         81.0         15.4         19.6
+  500         232.3         92.9         16.4         21.6
+ 1000         372.6         96.1         17.5         22.7
+
+Visits to stall 2 (quality 3, the worst) per diner, out of 1000 lunches:
+epsilon 0.1: 22.4
+optimistic :  5.1
+UCB        :  1.0
+Thompson   :  1.1
+
+Saved the curves in curves.json
+
+---- Extra check: a harder street. Line 6 changed so stall 3 is almost as good as stall 4:
+---- QUALITY = np.array([5.0, 3.0, 7.5, 8.0, 4.0])   (first with C = 2.0, then with C = 0.5)
+epsilon 0.1: total regret 326.0, average reward 7.67, best stall on 85.1% of visits
+optimistic : total regret 100.5, average reward 7.90, best stall on 92.7% of visits
+UCB        : total regret  57.3, average reward 7.94, best stall on 93.1% of visits
+Thompson   : total regret  31.5, average reward 7.97, best stall on 96.4% of visits
+
+epsilon 0.1: total regret 326.0, average reward 7.67, best stall on 85.1% of visits
+optimistic : total regret 100.5, average reward 7.90, best stall on 92.7% of visits
+UCB        : total regret  55.8, average reward 7.94, best stall on 91.0% of visits
+Thompson   : total regret  31.5, average reward 7.97, best stall on 96.4% of visits
+(With two close stalls, the small bonus still has a slightly lower total regret (55.8 against 57.3), but it eats
+ at the best stall less often: 91.0% against 93.1%. A lunch at stall 3 now costs only half a point, so the total
+ regret hardly shows it. Thompson, unchanged, is best on both counts here: 31.5 and 96.4%.)
+
+---- About the seed in one_run.py (honest note) ----
+one_run.py uses the same seed as the other programs (172); we did not pick it for a nice story. We checked how
+typical it is: we ran the same Thompson diner with seeds 0 to 999 for 100 lunches each. Median visits to stall 4:
+94 out of 100 (seed 172: 94). Median first visit to stall 4: lunch 3 (seed 172: lunch 4). Median last lunch away
+from stall 4: lunch 19; seed 172's last lunch away is lunch 59 (one more check of stall 3), later than most: about
+half the diners never leave stall 4 after lunch 20, and in about 1 run in 20 a diner still tries another stall
+after lunch 90. Stall 2 got exactly one visit (its first try) in 961 of the 1000 runs.
+
+---- Same results with pip instead of uv ----
+Python 3.14.6, pip install -r requirements.txt (numpy 2.5.5), python bandit_ucb_thompson.py: the same four summary
+lines and a byte-identical curves.json.

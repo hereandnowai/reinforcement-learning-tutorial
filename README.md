@@ -13,6 +13,7 @@ on a normal laptop (no graphics card) on Mac, Windows and Linux, and every line 
 | 1 | How AI learns from rewards: your first learning agent balances a pole on a cart, from the score alone | [01-first-agent](01-first-agent) |
 | 2 | Returns and discounting: why a robot walks past a nearby coin, and what gamma does | [02-grid-world](02-grid-world) |
 | 3 | Explore or exploit: multi-armed bandits, why a little random exploring beats always picking your favorite | [03-bandits](03-bandits) |
+| 4 | Smarter exploring: UCB and Thompson sampling, why it pays to explore where you're unsure, not at random | [04-ucb-thompson](04-ucb-thompson) |
 
 Each folder has its own `README.md` (the handout) and an `output.txt` with the real output we got when we ran it.
 
